@@ -1,0 +1,2725 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>शेंडी Guess 🎀</title>
+
+<style>
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+:root{
+    --pink:#ff4fa3;
+    --pink2:#ff78c8;
+    --blue:#39d5ff;
+    --blue2:#72e5ff;
+    --purple:#9b5cff;
+    --dark:#15182f;
+    --dark2:#202343;
+    --white:#fff;
+    --cream:#fff7fb;
+    --face:#ffc080;
+    --face2:#ffad68;
+    --brown:#703c46;
+    --hair:#ff3f9d;
+}
+
+body{
+    min-height:100vh;
+    font-family:
+        "Noto Sans Devanagari",
+        "Nirmala UI",
+        "Mangal",
+        "Trebuchet MS",
+        "Segoe UI",
+        Arial,
+        sans-serif;
+    background:
+        radial-gradient(circle at 10% 10%,rgba(255,79,163,.20),transparent 30%),
+        radial-gradient(circle at 90% 15%,rgba(57,213,255,.18),transparent 28%),
+        radial-gradient(circle at 50% 100%,rgba(155,92,255,.18),transparent 35%),
+        linear-gradient(135deg,#16172f,#222444 55%,#18233d);
+    color:white;
+    overflow-x:hidden;
+}
+
+/* =========================
+   DECORATIONS
+========================= */
+
+body::before,
+body::after{
+    content:"";
+    position:fixed;
+    width:240px;
+    height:240px;
+    border-radius:50%;
+    filter:blur(60px);
+    opacity:.25;
+    pointer-events:none;
+    z-index:0;
+}
+
+body::before{
+    background:var(--pink);
+    top:-100px;
+    left:-80px;
+}
+
+body::after{
+    background:var(--blue);
+    right:-100px;
+    bottom:-80px;
+}
+
+.game{
+    position:relative;
+    z-index:1;
+    width:min(1450px,96%);
+    margin:auto;
+    padding:22px 0 35px;
+}
+
+/* =========================
+   TOP BAR
+========================= */
+
+.topbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+    margin-bottom:18px;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:11px;
+}
+
+.logoIcon{
+    width:50px;
+    height:50px;
+    display:grid;
+    place-items:center;
+    border-radius:16px;
+    background:linear-gradient(145deg,#ff4fa3,#9b5cff);
+    box-shadow:
+        0 8px 25px rgba(255,79,163,.28),
+        inset 0 1px 0 rgba(255,255,255,.4);
+    font-size:25px;
+}
+
+.logo h1{
+    font-size:clamp(20px,3vw,31px);
+    letter-spacing:-1px;
+}
+
+.logo small{
+    display:block;
+    color:#aeb6d8;
+    font-size:11px;
+    letter-spacing:2px;
+    margin-top:2px;
+}
+
+.top-actions{
+    display:flex;
+    gap:9px;
+}
+
+.icon-btn{
+    border:1px solid rgba(255,255,255,.15);
+    background:rgba(255,255,255,.08);
+    color:white;
+    width:43px;
+    height:43px;
+    border-radius:14px;
+    cursor:pointer;
+    font-size:18px;
+    transition:.2s;
+}
+
+.icon-btn:hover{
+    transform:translateY(-2px);
+    background:rgba(255,255,255,.14);
+    border-color:var(--blue);
+}
+
+/* =========================
+   MAIN GRID
+========================= */
+
+.main{
+    display:grid;
+    grid-template-columns: .95fr 1.05fr;
+    gap:18px;
+}
+
+/* =========================
+   CARDS
+========================= */
+
+.card{
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,.105),
+            rgba(255,255,255,.045)
+        );
+    border:1px solid rgba(255,255,255,.13);
+    border-radius:27px;
+    box-shadow:
+        0 25px 60px rgba(0,0,0,.25),
+        inset 0 1px 0 rgba(255,255,255,.06);
+    backdrop-filter:blur(18px);
+}
+
+/* =========================
+   CHARACTER AREA
+========================= */
+
+.character-card{
+    min-height:720px;
+    position:relative;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+}
+
+.character-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:22px 24px 0;
+}
+
+.label{
+    color:#b7bedb;
+    letter-spacing:2px;
+    font-size:11px;
+    text-transform:uppercase;
+    font-weight:800;
+}
+
+.badge{
+    padding:8px 13px;
+    border-radius:50px;
+    background:rgba(255,79,163,.13);
+    border:1px solid rgba(255,79,163,.35);
+    color:#ff9bcf;
+    font-size:12px;
+    font-weight:900;
+}
+
+/* =========================
+   SPEECH BUBBLE
+========================= */
+
+.speech-wrap{
+    min-height:105px;
+    padding:20px 25px 0;
+    display:flex;
+    justify-content:center;
+    position:relative;
+    z-index:8;
+}
+
+.speech{
+    position:relative;
+    width:min(580px,94%);
+    min-height:82px;
+    padding:19px 28px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+
+    background:linear-gradient(145deg,#fff,#fff8fd);
+    color:#202039;
+
+    border:3px solid var(--blue);
+    border-radius:21px;
+
+    font-size:clamp(16px,1.7vw,21px);
+    line-height:1.3;
+    font-weight:900;
+
+    box-shadow:
+        0 12px 30px rgba(0,0,0,.25),
+        0 0 20px rgba(57,213,255,.13);
+
+    animation:bubbleIn .35s ease;
+}
+
+.speech::after{
+    content:"";
+    position:absolute;
+    left:50%;
+    bottom:-17px;
+    transform:translateX(-50%) rotate(45deg);
+    width:27px;
+    height:27px;
+    background:white;
+    border-right:3px solid var(--blue);
+    border-bottom:3px solid var(--blue);
+}
+
+@keyframes bubbleIn{
+    from{
+        opacity:0;
+        transform:translateY(-12px) scale(.96);
+    }
+    to{
+        opacity:1;
+        transform:none;
+    }
+}
+
+/* =========================
+   FACE STAGE
+========================= */
+
+.face-stage{
+    flex:1;
+    min-height:475px;
+    position:relative;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:5px 20px 20px;
+}
+
+/* subtle glow behind character */
+
+.face-glow{
+    position:absolute;
+    width:360px;
+    height:360px;
+    border-radius:50%;
+    background:
+        radial-gradient(circle,
+        rgba(255,117,186,.20),
+        transparent 68%);
+    filter:blur(10px);
+}
+
+/* =========================
+   CHARACTER
+========================= */
+
+.character{
+    position:relative;
+    width:360px;
+    height:430px;
+    transform-origin:center bottom;
+}
+
+/* =========================
+   SIMPLE EMOJI-LIKE AVATARS
+   The avatar is invisible at 0 wrong guesses.
+   Wrong #1 starts the circle.
+========================= */
+
+.character{
+    position:relative;
+    width:360px;
+    height:390px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.avatar{
+    position:relative;
+    width:290px;
+    height:290px;
+    opacity:0;
+    transform:scale(.55);
+    transition:opacity .35s ease, transform .45s cubic-bezier(.17,.89,.32,1.35);
+}
+
+/* The round head itself appears only after the first wrong guess. */
+.character.avatar-on .avatar{
+    opacity:1;
+    transform:scale(1);
+}
+
+.avatar-head{
+    position:absolute;
+    inset:0;
+    border-radius:50%;
+    background:#ffbf42;
+    border:7px solid #ff9e2c;
+    box-shadow:0 18px 35px rgba(0,0,0,.28), inset 0 8px 0 rgba(255,255,255,.12);
+    overflow:visible;
+}
+
+/* subtle face shine */
+.avatar-head::before{
+    content:"";
+    position:absolute;
+    width:75px;
+    height:35px;
+    left:48px;
+    top:30px;
+    border-radius:50%;
+    background:rgba(255,255,255,.12);
+    transform:rotate(-25deg);
+}
+
+/* ---------------- EYES ---------------- */
+
+.avatar-eyes{
+    position:absolute;
+    left:50%;
+    top:92px;
+    width:190px;
+    height:70px;
+    transform:translateX(-50%) scale(.2);
+    opacity:0;
+    transition:.35s cubic-bezier(.17,.89,.32,1.3);
+}
+
+.avatar-eye{
+    position:absolute;
+    width:78px;
+    height:56px;
+    top:0;
+    background:#fff;
+    border-radius:50%;
+    border:3px solid rgba(60,35,30,.25);
+    overflow:hidden;
+}
+
+.avatar-eye.eye-left{left:0}
+.avatar-eye.eye-right{right:0}
+
+.avatar-eye i{
+    position:absolute;
+    width:29px;
+    height:29px;
+    left:50%;
+    top:50%;
+    transform:translate(-50%,-50%);
+    border-radius:50%;
+    background:#19152b;
+}
+
+.avatar-eye i::after{
+    content:"";
+    position:absolute;
+    width:7px;
+    height:7px;
+    border-radius:50%;
+    background:white;
+    left:6px;
+    top:5px;
+}
+
+.character.eyes-on .avatar-eyes{
+    opacity:1;
+    transform:translateX(-50%) scale(1);
+}
+
+/* Eyes normally stay centered. On every guess they glance right,
+   then naturally return to the middle. */
+.avatar-eye i{
+    transform:translate(-50%,-50%);
+}
+@keyframes guessGlance{
+    0%   { transform:translate(-50%,-50%); }
+    25%  { transform:translate(11px,-50%); }
+    55%  { transform:translate(11px,-50%); }
+    100% { transform:translate(-50%,-50%); }
+}
+.character.eye-glance .avatar-eye i{
+    animation:guessGlance .62s cubic-bezier(.25,.8,.25,1);
+}
+
+/* Each wrong guess must visibly add/change something. */
+.character.stage-4 .avatar-mouth{
+    transform:translateX(-50%) scale(1);
+    opacity:1;
+}
+.character.stage-5 .avatar-mouth{
+    transform:translateX(-50%) scale(1.08);
+}
+.character.stage-6 .avatar-mouth{
+    transform:translateX(-50%) scale(1.15);
+}
+
+/* At stage 5 the attitude becomes obvious. */
+.character.stage-5 .avatar-brows,
+.character.stage-6 .avatar-brows{
+    opacity:1;
+    transform:translateX(-50%) scale(1);
+}
+
+/* Final stage gives a stronger expression, not just a shake. */
+.character.stage-6 .avatar-head{
+    filter:saturate(1.08) brightness(.98);
+}
+.character.stage-6 .avatar-eye i{
+    width:27px;
+    height:27px;
+}
+
+
+
+/* ---------------- BROWS ---------------- */
+
+.avatar-brows{
+    position:absolute;
+    left:50%;
+    top:72px;
+    width:200px;
+    height:35px;
+    transform:translateX(-50%) scale(.3);
+    opacity:0;
+    transition:.35s cubic-bezier(.17,.89,.32,1.3);
+}
+
+.avatar-brows span{
+    position:absolute;
+    width:72px;
+    height:12px;
+    border-radius:20px;
+    background:#35252b;
+}
+
+.avatar-brows span:first-child{
+    left:4px;
+    transform:rotate(16deg);
+}
+
+.avatar-brows span:last-child{
+    right:4px;
+    transform:rotate(-16deg);
+}
+
+.character.brows-on .avatar-brows{
+    opacity:1;
+    transform:translateX(-50%) scale(1);
+}
+
+/* ---------------- MOUTH ---------------- */
+
+.avatar-mouth{
+    position:absolute;
+    left:50%;
+    top:185px;
+    width:92px;
+    height:46px;
+    transform:translateX(-50%) scale(.2);
+    opacity:0;
+    transition:.35s cubic-bezier(.17,.89,.32,1.3);
+}
+
+.smile-line{
+    position:absolute;
+    left:0;
+    right:0;
+    top:8px;
+    height:27px;
+    border-bottom:8px solid #5c2830;
+    border-radius:0 0 55px 55px;
+}
+
+.tongue-mark{
+    position:absolute;
+    left:50%;
+    bottom:-1px;
+    width:38px;
+    height:21px;
+    transform:translateX(-50%) scaleY(0);
+    transform-origin:top center;
+    border-radius:50% 50% 48% 48%;
+    background:#f84f8d;
+    border:3px solid #d82e72;
+    transition:.25s ease;
+}
+
+.character.mouth-on .avatar-mouth{
+    opacity:1;
+    transform:translateX(-50%) scale(1);
+}
+
+/* ---------------- GOGGLES ---------------- */
+
+.avatar-goggles{
+    position:absolute;
+    left:50%;
+    top:91px;
+    width:215px;
+    height:66px;
+    transform:translateX(-50%) scale(.15);
+    opacity:0;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    transition:.35s cubic-bezier(.17,.89,.32,1.3);
+}
+
+.avatar-goggles::before{
+    content:"";
+    position:absolute;
+    left:50%;
+    top:25px;
+    width:25px;
+    height:12px;
+    transform:translateX(-50%);
+    background:#201d25;
+}
+
+.avatar-goggles::after{
+    content:"";
+    position:absolute;
+    left:-18px;
+    right:-18px;
+    top:29px;
+    height:9px;
+    border-radius:20px;
+    background:#24212a;
+}
+
+.avatar-goggles span{
+    position:relative;
+    z-index:2;
+    width:91px;
+    height:55px;
+    border-radius:24px 24px 32px 32px;
+    background:#302b26;
+    border:6px solid #17151a;
+    box-shadow:inset 0 5px 0 rgba(255,255,255,.09);
+}
+
+.character.goggles-on .avatar-goggles{
+    opacity:1;
+    transform:translateX(-50%) scale(1);
+}
+
+/* ---------------- HORNS / SINGH ---------------- */
+
+.avatar-horns{
+    position:absolute;
+    top:-17px;
+    width:58px;
+    height:85px;
+    opacity:0;
+    transform:scale(.2);
+    transition:.45s cubic-bezier(.17,.89,.32,1.3);
+    z-index:-1;
+}
+
+.avatar-horns::before{
+    content:"";
+    position:absolute;
+    width:46px;
+    height:70px;
+    border:13px solid #3d2923;
+    border-bottom:0;
+    border-left-color:transparent;
+    border-radius:70% 70% 0 0;
+}
+
+.horns-left{left:12px; transform:rotate(-25deg) scale(.2)}
+.horns-right{right:12px; transform:scaleX(-1) rotate(-25deg) scale(.2)}
+
+.character.horns-on .avatar-horns{
+    opacity:1;
+    transform:rotate(-25deg) scale(1);
+}
+
+.character.horns-on .horns-right{
+    transform:scaleX(-1) rotate(-25deg) scale(1);
+}
+
+/* ---------------- VARIANT-SPECIFIC ATTITUDE ---------------- */
+
+/* 1 = goggles */
+.character.variant-goggles .avatar-head{
+    background:#ffd21f;
+    border-color:#eeb800;
+}
+
+.character.variant-goggles .avatar-brows{
+    display:none;
+}
+
+/* 2 = tongue */
+.character.variant-tongue.tongue-on .tongue-mark{
+    transform:translateX(-50%) scaleY(1);
+}
+
+.character.variant-tongue .smile-line{
+    border-bottom-color:#4a2028;
+}
+
+/* 3 = buffalo/singh */
+.character.variant-singh .avatar-head{
+    background:#ffc22d;
+}
+
+/* only the two horns become visible at the final stage */
+.character.variant-singh.horns-on .avatar-head{
+    box-shadow:0 18px 35px rgba(0,0,0,.28), inset 0 8px 0 rgba(255,255,255,.12);
+}
+
+/* 4 = angry attitude */
+.character.variant-angry .avatar-brows span:first-child{
+    transform:rotate(25deg);
+}
+.character.variant-angry .avatar-brows span:last-child{
+    transform:rotate(-25deg);
+}
+.character.variant-angry .smile-line{
+    border-bottom:0;
+    border-top:8px solid #5c2830;
+    border-radius:55px 55px 0 0;
+}
+
+/* 5 = little devil */
+.character.variant-devil .avatar-head{
+    background:#b85bd8;
+    border-color:#8d39ae;
+}
+.character.variant-devil .avatar-brows span{
+    background:#19131f;
+}
+.character.variant-devil .smile-line{
+    border-bottom-color:#171018;
+}
+
+/* final tongue is intentionally visible only in tongue avatar */
+.character.variant-tongue.tongue-on .tongue-mark{
+    transition-delay:.05s;
+}
+
+/* Final little shake — still simple, not a weird cartoon */
+.character.final-rude .avatar{
+    animation:rudeShake .42s ease;
+}
+
+@keyframes rudeShake{
+    0%,100%{transform:scale(1) rotate(0)}
+    25%{transform:scale(1.02) rotate(-2deg)}
+    75%{transform:scale(1.02) rotate(2deg)}
+}
+
+/* avatar stays hidden until wrong #1 */
+.character:not(.avatar-on) .avatar *{
+    visibility:hidden;
+}
+
+/* =========================
+   WRONG PROGRESS
+   ========================= */
+
+.progress-area{
+    padding:0 25px 23px;
+}
+
+.progress-head{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:9px;
+    color:#aeb6d8;
+    font-size:12px;
+    font-weight:800;
+}
+
+.progress{
+    height:10px;
+    display:flex;
+    gap:6px;
+}
+
+.segment{
+    flex:1;
+    border-radius:20px;
+    background:rgba(255,255,255,.09);
+    overflow:hidden;
+}
+
+.segment.active{
+    background:linear-gradient(90deg,var(--pink),var(--blue));
+    box-shadow:0 0 13px rgba(255,79,163,.4);
+}
+
+/* =========================
+   GAME PANEL
+========================= */
+
+.game-panel{
+    padding:23px;
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+}
+
+.word-title{
+    text-align:center;
+    color:#aeb6d8;
+    font-size:12px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+}
+
+.word{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:8px;
+    min-height:75px;
+}
+
+.letter-slot{
+    width:55px;
+    height:62px;
+    border-radius:15px;
+    display:grid;
+    place-items:center;
+    font-size:29px;
+    font-weight:1000;
+    text-transform:uppercase;
+
+    background:linear-gradient(145deg,#384174,#252a51);
+    border:2px solid rgba(255,255,255,.10);
+    border-bottom:5px solid #151932;
+
+    box-shadow:
+        0 8px 15px rgba(0,0,0,.22),
+        inset 0 1px 0 rgba(255,255,255,.12);
+
+    transition:.25s;
+}
+
+.letter-slot.revealed{
+    border-color:var(--blue);
+    background:linear-gradient(145deg,#354b7d,#263b6d);
+    box-shadow:
+        0 0 18px rgba(57,213,255,.15),
+        inset 0 1px 0 rgba(255,255,255,.15);
+    animation:letterPop .35s ease;
+}
+
+@keyframes letterPop{
+    0%{transform:scale(.7) rotate(-4deg);}
+    70%{transform:scale(1.12);}
+    100%{transform:scale(1);}
+}
+
+.blank{
+    color:transparent;
+}
+
+/* =========================
+   KEYBOARD
+========================= */
+
+.keyboard-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.keyboard-head span:first-child{
+    color:#aeb6d8;
+    font-size:12px;
+    letter-spacing:2px;
+    font-weight:900;
+}
+
+.keyboard-head span:last-child{
+    color:#8e96ba;
+    font-size:11px;
+}
+
+.keyboard{
+    display:grid;
+    grid-template-columns:repeat(7,1fr);
+    gap:9px;
+}
+
+.key{
+    position:relative;
+    min-height:54px;
+    border:0;
+    border-radius:15px;
+    cursor:pointer;
+
+    color:white;
+    font-size:18px;
+    font-weight:1000;
+
+    background:
+        linear-gradient(145deg,#4a568f,#303865);
+
+    border:1px solid rgba(255,255,255,.14);
+    border-bottom:5px solid #1d2141;
+
+    box-shadow:
+        0 8px 12px rgba(0,0,0,.22),
+        inset 0 1px 0 rgba(255,255,255,.15);
+
+    transition:
+        transform .12s,
+        box-shadow .12s,
+        background .2s;
+}
+
+.key::before{
+    content:"";
+    position:absolute;
+    left:12px;
+    top:6px;
+    width:24px;
+    height:4px;
+    border-radius:10px;
+    background:rgba(255,255,255,.18);
+}
+
+.key:hover{
+    transform:translateY(-3px);
+    background:linear-gradient(145deg,#5968aa,#3b467c);
+    box-shadow:
+        0 10px 17px rgba(0,0,0,.27),
+        0 0 12px rgba(57,213,255,.13);
+}
+
+.key:active{
+    transform:translateY(3px);
+    border-bottom-width:2px;
+}
+
+.key.correct{
+    background:linear-gradient(145deg,#18bcae,#177e8b);
+    border-color:#4ffff0;
+    color:white;
+    cursor:default;
+}
+
+.key.wrong{
+    background:linear-gradient(145deg,#a83d68,#702c54);
+    border-color:#ff619f;
+    color:#ffb6d3;
+    cursor:default;
+    opacity:.7;
+}
+
+.key:disabled{
+    cursor:default;
+}
+
+.wrong-list{
+    min-height:45px;
+    border-top:1px solid rgba(255,255,255,.08);
+    padding-top:15px;
+}
+
+.wrong-title{
+    color:#8f96b8;
+    font-size:10px;
+    letter-spacing:1.5px;
+    margin-bottom:9px;
+}
+
+.wrong-chips{
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px;
+}
+
+.wrong-chip{
+    width:30px;
+    height:30px;
+    border-radius:9px;
+    display:grid;
+    place-items:center;
+    background:rgba(255,79,163,.13);
+    color:#ff8fc6;
+    border:1px solid rgba(255,79,163,.25);
+    font-size:12px;
+    font-weight:900;
+}
+
+/* =========================
+   ACTIONS
+========================= */
+
+.bottom-actions{
+    display:flex;
+    gap:10px;
+}
+
+.action{
+    flex:1;
+    height:49px;
+    border-radius:14px;
+    border:1px solid rgba(255,255,255,.12);
+    cursor:pointer;
+    color:white;
+    font-weight:900;
+    background:rgba(255,255,255,.07);
+    transition:.2s;
+}
+
+.action:hover{
+    transform:translateY(-2px);
+    border-color:var(--blue);
+}
+
+.action.primary{
+    background:linear-gradient(135deg,var(--pink),#b548d5);
+    border-color:#ff9ad2;
+    box-shadow:0 8px 22px rgba(255,79,163,.22);
+}
+
+/* =========================
+   TUTORIAL
+========================= */
+
+.tutorial{
+    position:fixed;
+    inset:0;
+    z-index:1000;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+
+    background:rgba(8,10,26,.76);
+    backdrop-filter:blur(12px);
+
+    transition:.3s;
+}
+
+.tutorial.hidden{
+    opacity:0;
+    pointer-events:none;
+}
+
+.tutorial-card{
+    width:min(850px,100%);
+    max-height:90vh;
+    overflow:auto;
+
+    border-radius:28px;
+    padding:30px;
+
+    background:
+        linear-gradient(145deg,#282b52,#1c2040);
+
+    border:1px solid rgba(255,255,255,.14);
+    box-shadow:
+        0 35px 100px rgba(0,0,0,.5),
+        0 0 40px rgba(255,79,163,.08);
+}
+
+.tutorial-top{
+    text-align:center;
+}
+
+.tutorial-top .big{
+    font-size:50px;
+}
+
+.tutorial-top h2{
+    font-size:clamp(25px,4vw,37px);
+    margin:7px 0;
+}
+
+.tutorial-top p{
+    color:#aeb6d8;
+    line-height:1.6;
+}
+
+.steps{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:13px;
+    margin:25px 0;
+}
+
+.step{
+    padding:19px;
+    border-radius:18px;
+    background:rgba(255,255,255,.06);
+    border:1px solid rgba(255,255,255,.08);
+}
+
+.step-number{
+    width:37px;
+    height:37px;
+    border-radius:12px;
+    display:grid;
+    place-items:center;
+    background:linear-gradient(135deg,var(--pink),var(--purple));
+    font-weight:1000;
+    margin-bottom:12px;
+}
+
+.step h3{
+    font-size:15px;
+    margin-bottom:6px;
+}
+
+.step p{
+    color:#9ea7cb;
+    font-size:12px;
+    line-height:1.5;
+}
+
+.tutorial-buttons{
+    display:flex;
+    gap:10px;
+}
+
+.tutorial-buttons button{
+    flex:1;
+    height:52px;
+    border-radius:15px;
+    border:1px solid rgba(255,255,255,.12);
+    cursor:pointer;
+    font-weight:900;
+    color:white;
+    background:rgba(255,255,255,.07);
+}
+
+.tutorial-buttons .start{
+    background:linear-gradient(135deg,var(--pink),var(--purple));
+}
+
+/* =========================
+   WORD COMPLETE / GAME OVER
+========================= */
+
+.result-overlay{
+    position:fixed;
+    inset:0;
+    z-index:900;
+    display:none;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    background:rgba(8,10,26,.72);
+    backdrop-filter:blur(10px);
+}
+
+.result-overlay.show{
+    display:flex;
+}
+
+.result-card{
+    width:min(520px,100%);
+    text-align:center;
+    padding:35px 25px;
+    border-radius:28px;
+    background:linear-gradient(145deg,#292d58,#1d2141);
+    border:1px solid rgba(255,255,255,.14);
+    box-shadow:0 30px 80px rgba(0,0,0,.5);
+}
+
+.result-emoji{
+    font-size:55px;
+}
+
+.result-card h2{
+    font-size:30px;
+    margin:10px 0;
+}
+
+.result-card p{
+    color:#aeb6d8;
+    line-height:1.5;
+    margin-bottom:22px;
+}
+
+.result-card button{
+    width:100%;
+    height:52px;
+    border:0;
+    border-radius:15px;
+    color:white;
+    font-weight:1000;
+    background:linear-gradient(135deg,var(--pink),var(--purple));
+    cursor:pointer;
+}
+
+/* =========================
+   PARTICLES
+========================= */
+
+.particle{
+    position:fixed;
+    width:8px;
+    height:8px;
+    border-radius:50%;
+    pointer-events:none;
+    z-index:1200;
+    animation:particleFly .7s ease-out forwards;
+}
+
+@keyframes particleFly{
+    to{
+        transform:translate(
+            calc((var(--x) - .5) * 250px),
+            calc((var(--y) - .5) * 250px)
+        ) scale(0);
+        opacity:0;
+    }
+}
+
+
+/* ============================================================
+   ROUND-SPECIFIC SIMPLE EMOJI EXPRESSIONS
+============================================================ */
+
+/* Goggles: smug cool-kid attitude */
+.character.variant-goggles .avatar-brows span:first-child{
+    transform:rotate(20deg);
+}
+.character.variant-goggles .avatar-brows span:last-child{
+    transform:rotate(-20deg);
+}
+
+/* Tongue: cheeky, playful expression */
+.character.variant-tongue .avatar-head{
+    background:#ffc27f;
+}
+.character.variant-tongue .smile-line{
+    border-bottom-width:9px;
+}
+
+/* Singh: bold buffalo-like horns only at the final stage */
+.character.variant-singh .avatar-head{
+    background:#ffbd68;
+}
+
+/* Angry: sharper eyebrows and an unimpressed mouth */
+.character.variant-angry .avatar-brows span:first-child{
+    transform:rotate(27deg);
+}
+.character.variant-angry .avatar-brows span:last-child{
+    transform:rotate(-27deg);
+}
+
+/* Devil: simple purple emoji look */
+.character.variant-devil .avatar-head{
+    background:linear-gradient(145deg,#c66be4,#9d48c3);
+    border-color:#7d339d;
+}
+.character.variant-devil .avatar-brows span{
+    background:#211326;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:1000px){
+    .main{
+        grid-template-columns:1fr;
+    }
+
+    .character-card{
+        min-height:650px;
+    }
+
+    .face-stage{
+        min-height:450px;
+    }
+}
+
+@media(max-width:650px){
+
+    .game{
+        width:94%;
+        padding-top:12px;
+    }
+
+    .logo h1{
+        font-size:20px;
+    }
+
+    .logo small{
+        font-size:9px;
+    }
+
+    .logoIcon{
+        width:43px;
+        height:43px;
+    }
+
+    .character-card{
+        min-height:570px;
+    }
+
+    .speech-wrap{
+        min-height:95px;
+        padding-left:10px;
+        padding-right:10px;
+    }
+
+    .speech{
+        font-size:15px;
+        min-height:70px;
+        padding:13px 18px;
+    }
+
+    .face-stage{
+        min-height:370px;
+        padding-top:0;
+    }
+
+    .character{
+        transform:scale(.76);
+        margin-top:-25px;
+    }
+70%{transform:scale(.78);}
+        100%{transform:scale(.76);}
+    }
+
+    .keyboard{
+        grid-template-columns:repeat(7,1fr);
+        gap:6px;
+    }
+
+    .key{
+        min-height:45px;
+        border-radius:12px;
+        font-size:15px;
+    }
+
+    .key::before{
+        display:none;
+    }
+
+    .letter-slot{
+        width:43px;
+        height:53px;
+        font-size:23px;
+    }
+
+    .game-panel{
+        padding:16px;
+    }
+
+    .steps{
+        grid-template-columns:1fr;
+    }
+
+    .tutorial-card{
+        padding:22px;
+    }
+}
+
+/* ============================================================
+   HINDI + MOBILE RESPONSIVE POLISH
+============================================================ */
+.speech,.tutorial-top,.step,.result-card{
+    font-family:"Noto Sans Devanagari","Nirmala UI","Mangal","Segoe UI",sans-serif;
+}
+.speech{overflow-wrap:anywhere;}
+
+@media(max-width:1000px){
+    .main{grid-template-columns:1fr;}
+    .character-card{min-height:590px;}
+    .face-stage{min-height:390px;}
+}
+@media(max-width:650px){
+    body{min-height:100dvh;}
+    .game{width:100%;padding:8px 8px 18px;}
+    .topbar{margin-bottom:10px;padding:0 3px;}
+    .logo{gap:8px;}
+    .logoIcon{width:40px;height:40px;border-radius:13px;font-size:20px;}
+    .logo h1{font-size:19px;letter-spacing:-.5px;}
+    .logo small{font-size:8px;letter-spacing:1px;}
+    .top-actions{gap:6px;}
+    .icon-btn{width:39px;height:39px;border-radius:12px;}
+    .main{gap:10px;}
+    .card{border-radius:21px;}
+    .character-card{min-height:500px;}
+    .character-top{padding:14px 14px 0;}
+    .label{font-size:9px;letter-spacing:1px;}
+    .badge{padding:6px 9px;font-size:10px;}
+    .speech-wrap{min-height:84px;padding:13px 8px 0;}
+    .speech{width:96%;min-height:65px;padding:12px 14px;border-width:2px;border-radius:17px;font-size:15px;line-height:1.35;}
+    .speech::after{width:21px;height:21px;bottom:-13px;border-width:2px;}
+    .face-stage{min-height:315px;padding:0 4px 5px;}
+    .face-glow{width:260px;height:260px;}
+    .character{width:300px;height:320px;transform:scale(.80);margin-top:-5px;}
+    .avatar{width:245px;height:245px;}
+    .avatar-eyes{top:77px;width:165px;height:60px;}
+    .avatar-eye{width:68px;height:50px;}
+    .avatar-eye i{width:26px;height:26px;}
+    .avatar-brows{top:60px;width:175px;}
+    .avatar-brows span{width:64px;height:10px;}
+    .avatar-mouth{top:155px;width:82px;height:42px;}
+    .avatar-goggles{top:75px;width:185px;height:58px;}
+    .avatar-goggles span{width:78px;height:48px;}
+    .avatar-horns{top:-12px;}
+    .progress-area{padding:0 14px 15px;}
+    .progress-head{font-size:10px;}
+    .progress{height:8px;gap:4px;}
+    .game-panel{padding:14px;gap:14px;}
+    .word-title{font-size:10px;letter-spacing:1.5px;}
+    .word{gap:5px;min-height:61px;}
+    .letter-slot{width:clamp(34px,11vw,44px);height:48px;border-radius:11px;border-bottom-width:4px;font-size:20px;}
+    .keyboard-head span:first-child{font-size:10px;letter-spacing:1px;}
+    .keyboard-head span:last-child{font-size:9px;text-align:right;}
+    .keyboard{grid-template-columns:repeat(7,1fr);gap:5px;}
+    .key{min-height:43px;border-radius:11px;border-bottom-width:4px;font-size:15px;}
+    .key::before{display:none;}
+    .wrong-list{padding-top:11px;}
+    .wrong-title{font-size:9px;}
+    .wrong-chip{width:27px;height:27px;border-radius:8px;}
+    .bottom-actions{gap:7px;}
+    .action{height:45px;border-radius:12px;font-size:12px;}
+    .tutorial{padding:10px;align-items:flex-start;overflow-y:auto;}
+    .tutorial-card{width:100%;max-height:none;margin:8px 0;padding:18px 14px;border-radius:22px;}
+    .tutorial-top .big{font-size:38px;}
+    .tutorial-top h2{font-size:23px;}
+    .tutorial-top p{font-size:13px;line-height:1.5;}
+    .steps{grid-template-columns:1fr;gap:8px;margin:17px 0;}
+    .step{padding:13px;border-radius:14px;}
+    .step-number{width:31px;height:31px;border-radius:10px;margin-bottom:8px;}
+    .step h3{font-size:14px;}
+    .step p{font-size:12px;line-height:1.45;}
+    .tutorial-buttons{position:sticky;bottom:0;background:linear-gradient(transparent,#202343 28%);padding-top:12px;}
+    .tutorial-buttons button{height:48px;font-size:13px;}
+    .result-overlay{padding:12px;}
+    .result-card{padding:26px 17px;border-radius:22px;}
+    .result-emoji{font-size:46px;}
+    .result-card h2{font-size:25px;}
+    .result-card p{font-size:14px;}
+    .result-card button{height:48px;}
+}
+@media(max-width:380px){
+    .character{transform:scale(.70);margin-top:-20px;}
+    .face-stage{min-height:285px;}
+    .character-card{min-height:470px;}
+    .key{min-height:40px;font-size:14px;}
+    .letter-slot{width:31px;height:44px;font-size:18px;}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="game">
+
+    <!-- ================= TOP ================= -->
+
+    <header class="topbar">
+
+        <div class="logo">
+
+            <div class="logoIcon">🎀</div>
+
+            <div>
+                <h1>शेंडी Guess</h1>
+                <small>SPELLING GUESS</small>
+            </div>
+
+        </div>
+
+        <div class="top-actions">
+
+            <button class="icon-btn" id="helpBtn" title="कैसे खेलें">?</button>
+
+            <button class="icon-btn" id="resetBtn" title="नया Game">↻</button>
+
+        </div>
+
+    </header>
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="main">
+
+        <!-- ================= CHARACTER ================= -->
+
+        <section class="card character-card">
+
+            <div class="character-top">
+
+                <div class="label">
+                    तुम्हारा Opponent 😈
+                </div>
+
+                <div class="badge">
+                    WRONG: <span id="wrongCount">0</span>/6
+                </div>
+
+            </div>
+
+
+            <!-- SPEECH -->
+
+            <div class="speech-wrap">
+
+                <div class="speech" id="speech">
+                    हम्म... देखते हैं spelling आती है या नहीं. 😏
+                </div>
+
+            </div>
+
+
+            <!-- FACE -->
+
+            <div class="face-stage">
+
+                <div class="face-glow"></div>
+
+                <div class="character" id="character">
+
+                    <div class="avatar" id="avatar" aria-label="Shendi opponent">
+                        <div class="avatar-head">
+                            <div class="avatar-horns horns-left"></div>
+                            <div class="avatar-horns horns-right"></div>
+
+                            <div class="avatar-eyes">
+                                <span class="avatar-eye eye-left"><i></i></span>
+                                <span class="avatar-eye eye-right"><i></i></span>
+                            </div>
+
+                            <div class="avatar-goggles">
+                                <span></span><span></span>
+                            </div>
+
+                            <div class="avatar-brows">
+                                <span></span><span></span>
+                            </div>
+
+                            <div class="avatar-mouth">
+                                <span class="smile-line"></span>
+                                <span class="tongue-mark"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- PROGRESS -->
+
+            <div class="progress-area">
+
+                <div class="progress-head">
+
+                    <span>SPELLING PROGRESS</span>
+
+                    <span>
+                        <span id="progressNumber">0</span>/6
+                    </span>
+
+                </div>
+
+                <div class="progress" id="progress">
+
+                    <div class="segment"></div>
+                    <div class="segment"></div>
+                    <div class="segment"></div>
+                    <div class="segment"></div>
+                    <div class="segment"></div>
+                    <div class="segment"></div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= GAME PANEL ================= -->
+
+        <section class="card game-panel">
+
+            <div class="word-title">
+                WORD पूरा करो
+            </div>
+
+
+            <!-- WORD -->
+
+            <div class="word" id="word"></div>
+
+
+            <div class="keyboard-head">
+
+                <span>🎀 कोई Letter चुनो</span>
+
+                <span>या Keyboard से Type करो ⌨️</span>
+
+            </div>
+
+
+            <!-- KEYBOARD -->
+
+            <div class="keyboard" id="keyboard"></div>
+
+
+            <!-- WRONG LETTERS -->
+
+            <div class="wrong-list">
+
+                <div class="wrong-title">
+                    गलत Guesses
+                </div>
+
+                <div class="wrong-chips" id="wrongLetters">
+                    <span style="color:#747b9f;font-size:12px">
+                        अभी कुछ नहीं... मुझे हँसने मत दो 😏
+                    </span>
+                </div>
+
+            </div>
+
+
+            <!-- BUTTONS -->
+
+            <div class="bottom-actions">
+
+                <button class="action" id="hintBtn">
+                    💡 Hint
+                </button>
+
+                <button class="action primary" id="newWordBtn">
+                    🎲 नया Word
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- ================= TUTORIAL ================= -->
+
+<div class="tutorial" id="tutorial">
+
+    <div class="tutorial-card">
+
+        <div class="tutorial-top">
+
+            <div class="big">🎀😈</div>
+
+            <h2>Welcome to शेंडी Guess!</h2>
+
+            <p>
+                उसका attitude MAX होने से पहले word पूरा करो. 😏
+            </p>
+
+        </div>
+
+
+        <div class="steps">
+
+            <div class="step">
+
+                <div class="step-number">1</div>
+
+                <h3>🔤 Word पहचानो</h3>
+
+                <p>
+                    कुछ letters पहले से दिए हैं.
+                    बाकी letters guess करके word पूरा करो.
+                </p>
+
+            </div>
+
+
+            <div class="step">
+
+                <div class="step-number">2</div>
+
+                <h3>🎀 Letter चुनो</h3>
+
+                <p>
+                    Click the colourful keyboard or use A–Z on your
+                    physical keyboard.
+                </p>
+
+            </div>
+
+
+            <div class="step">
+
+                <div class="step-number">3</div>
+
+                <h3>😈 गलती मत करना!</h3>
+
+                <p>
+                    पहली गलती पर वो दिखना शुरू होगा.
+                    हर गलत guess पर उसका look बदलेगा. 6 गलत = Game Over!
+                </p>
+
+            </div>
+
+
+            <div class="step">
+
+                <div class="step-number">4</div>
+
+                <h3>👀 उसका look देखो</h3>
+
+                <p>
+                    Each round has a different simple attitude avatar — goggles, tongue,
+                    buffalo horns, angry face or devil style.
+                </p>
+
+            </div>
+
+
+            <div class="step">
+
+                <div class="step-number">5</div>
+
+                <h3>🎯 सही Guess</h3>
+
+                <p>
+                    If the letter exists, every matching position appears
+                    automatically.
+                </p>
+
+            </div>
+
+
+            <div class="step">
+
+                <div class="step-number">6</div>
+
+                <h3>🏆 Word पूरा करो</h3>
+
+                <p>
+                    Finish the spelling and immediately get another random
+                    word.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="tutorial-buttons">
+
+            <button id="skipTutorial">
+                Tutorial Skip करो
+            </button>
+
+            <button class="start" id="startGame">
+                चलो खेलें! 🎀
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ================= RESULT ================= -->
+
+<div class="result-overlay" id="resultOverlay">
+
+    <div class="result-card">
+
+        <div class="result-emoji" id="resultEmoji">😈</div>
+
+        <h2 id="resultTitle">Oh no!</h2>
+
+        <p id="resultText"></p>
+
+        <button id="resultButton">
+            Next Word 🎲
+        </button>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* ============================================================
+   SHENDI GUESS
+   Single-file HTML / CSS / JavaScript game
+============================================================ */
+
+
+/* ============================================================
+   WORD DATABASE
+============================================================ */
+
+const WORDS = [
+
+    "APPLE",
+    "BANANA",
+    "BOTTLE",
+    "BUTTERFLY",
+    "CAMERA",
+    "CANDLE",
+    "CARPET",
+    "CASTLE",
+    "CHOCOLATE",
+    "COCONUT",
+    "COMPUTER",
+    "CRICKET",
+    "DIAMOND",
+    "DOLPHIN",
+    "ELEPHANT",
+    "FLOWER",
+    "FOREST",
+    "FRIEND",
+    "GARDEN",
+    "GUITAR",
+    "HOSPITAL",
+    "ISLAND",
+    "JACKET",
+    "JOURNEY",
+    "KITCHEN",
+    "LAPTOP",
+    "LIBRARY",
+    "MARKET",
+    "MIRROR",
+    "MOBILE",
+    "MONKEY",
+    "MOUNTAIN",
+    "NOTEBOOK",
+    "ORANGE",
+    "PENCIL",
+    "PENGUIN",
+    "PICTURE",
+    "PLANET",
+    "RAINBOW",
+    "SCHOOL",
+    "SCOOTER",
+    "SHOES",
+    "SISTER",
+    "SUNFLOWER",
+    "TEACHER",
+    "TELEVISION",
+    "UMBRELLA",
+    "VILLAGE",
+    "WINDOW",
+    "YELLOW"
+];
+
+
+/* ============================================================
+   STATE
+============================================================ */
+
+const MAX_WRONG = 6;
+
+let currentWord = "";
+let revealed = [];
+let guessed = new Set();
+let wrongLetters = [];
+let wrongCount = 0;
+
+let score = 0;
+let streak = 0;
+
+let previousWord = "";
+
+
+/* ============================================================
+   DOM
+============================================================ */
+
+const character =
+    document.getElementById("character");
+
+const speech =
+    document.getElementById("speech");
+
+const avatar =
+    document.getElementById("avatar");
+
+const wordEl =
+    document.getElementById("word");
+
+const keyboardEl =
+    document.getElementById("keyboard");
+
+const wrongLettersEl =
+    document.getElementById("wrongLetters");
+
+const wrongCountEl =
+    document.getElementById("wrongCount");
+
+const progressNumber =
+    document.getElementById("progressNumber");
+
+const progress =
+    document.getElementById("progress");
+
+const tutorial =
+    document.getElementById("tutorial");
+
+const resultOverlay =
+    document.getElementById("resultOverlay");
+
+const resultEmoji =
+    document.getElementById("resultEmoji");
+
+const resultTitle =
+    document.getElementById("resultTitle");
+
+const resultText =
+    document.getElementById("resultText");
+
+const resultButton =
+    document.getElementById("resultButton");
+
+
+/* ============================================================
+   SHORT GEN-Z SPEECH
+============================================================ */
+
+/*
+   FIVE ROUND PERSONALITIES
+   Each new word uses a different avatar + its own dialogue.
+   After round 5, the set repeats.
+*/
+const ROUND_STYLES = [
+    {
+        avatar:"goggles",
+        neutral:["चलो... अपना best guess दो. 😎","देखते हैं कितनी spelling आती है.","चलो, एक letter चुनो.","इतना मत सोचो... guess करो.","अब दिखाओ क्या आता है. 😏"],
+        wrong:["ओहो... ये क्या guess था? 😎","नहीं भाई, गलत. फिर से try करो.","नाह... ये वाला नहीं था.","Seriously? यही letter चुना? 😒","तुम खुद ही आसान कर रहे हो.","बस करो... मुझे जीतने का मौका मत दो. 😏"],
+        correct:["अच्छा... ये सही था.","ठीक है, एक मिल गया तुम्हें.","Not bad... आगे बढ़ो.","चलो, ये वाला अच्छा था.","Lucky हो अभी. 😏","अच्छा guess था, मानना पड़ेगा."]
+    },
+    {
+        avatar:"tongue",
+        neutral:["चलो... try करके दिखाओ. 😛","सोच समझकर letter चुनना.","तुम्हारी turn है.","देखते हैं क्या आता है.","नर्वस हो क्या? 😏"],
+        wrong:["Oops... गलत हो गया. 😛","नहीं! दूसरा try करो.","ये guess काम नहीं आया.","अरे भाई, सोच के click करो.","Confidence जा रहा है क्या? 😏","हाहा... अब मज़ा आ रहा है."],
+        correct:["ओह... अच्छा guess.","ठीक है, ये सही था.","ये वाला सच में अच्छा था.","चलो, मान लिया.","इतना खुश मत हो. 😏","अभी game बाकी है."]
+    },
+    {
+        avatar:"singh",
+        neutral:["चलो... तुम्हारी turn. 🐃","ध्यान से चुनना.","मैं तुम्हारे guesses देख रहा हूँ.","चलो, थोड़ा skill दिखाओ.","Game को boring मत बनाना."],
+        wrong:["गलत. बड़ी जल्दी कर दी. 😏","नहीं. थोड़ा और सोचो.","ये तो खराब pick था.","सच में? यही letter?","तुम मुझे free win दे रहे हो.","छह गलत? बस, अब तो गए. 🐃"],
+        correct:["अच्छा move था.","ये वाला solid था.","Nice... ये expect नहीं किया था.","अच्छा guess. चलते रहो.","Luck चल रहा है तुम्हारा.","हम्म... अभी बच सकते हो."]
+    },
+    {
+        avatar:"angry",
+        neutral:["चलो... मैं देख रहा हूँ. 😒","एक letter चुनो. आराम से.","तुम्हारी turn है, disappoint मत करना.","चलो spelling test करते हैं.","इस बार सोच लेना."],
+        wrong:["गलत. Seriously? 😒","नहीं. थोड़ा दिमाग लगाओ.","इतना easy था फिर भी miss.","तुमने वही letter चुना?!","अब तो मुझे बिल्कुल tension नहीं है.","हाँ... अब Game Over. 😤"],
+        correct:["हम्म... finally.","ठीक है, smart guess था.","हाँ, ये सही है.","चलो, अच्छा guess.","जीतने का सपना मत देखना.","इस छोटी जीत पर ज्यादा खुश मत हो."]
+    },
+    {
+        avatar:"devil",
+        neutral:["हेहे... तुम्हारी turn. 😈","चलो, एक guess करो.","देखते हैं कितने brave हो.","एक letter चुनो... dare है.","अब मज़ा आएगा. 😈"],
+        wrong:["हेहे... गलत. 😈","नहीं. मुझे पता था तुम यही चुनोगे.","ये तो बुरी तरह गलत था.","तुम मेरा काम आसान कर रहे हो.","Guess करते रहो... मुझे मज़ा आ रहा है.","Game Over. अगली बार try करना. 😈"],
+        correct:["ओहो... सही कर दिया.","अच्छा, ये clever था.","Not bad... बिल्कुल भी नहीं.","ठीक है, ये अच्छा था.","अब तुम थोड़ा annoying हो रहे हो. 😏","अभी भी लगता है मुझे हरा दोगे?"]
+    }
+];
+
+let avatarRound = -1;
+let avatarType = "goggles";
+
+function currentDialogue(){
+    return ROUND_STYLES[avatarRound] || ROUND_STYLES[0];
+}
+
+
+
+/* ============================================================
+   RANDOM HELPERS
+============================================================ */
+
+function randomItem(array){
+    return array[Math.floor(Math.random() * array.length)];
+}
+
+
+function randomIndex(max){
+    return Math.floor(Math.random() * max);
+}
+
+
+/* ============================================================
+   INITIAL REVEALED LETTERS
+   ALWAYS 2 OR 3 DIFFERENT POSITIONS
+============================================================ */
+
+function generateInitialReveals(word){
+
+    const positions = [];
+
+    const desired =
+        Math.random() < .55 ? 2 : 3;
+
+    while(positions.length < Math.min(desired, word.length)){
+
+        const index =
+            randomIndex(word.length);
+
+        if(!positions.includes(index)){
+            positions.push(index);
+        }
+    }
+
+    return positions;
+}
+
+
+/* ============================================================
+   NEW WORD
+============================================================ */
+
+function newWord(){
+
+    let next;
+
+    do{
+        next = randomItem(WORDS);
+    }while(next === previousWord && WORDS.length > 1);
+
+    previousWord = next;
+    currentWord = next;
+
+    revealed = Array(currentWord.length).fill(false);
+    guessed = new Set();
+    wrongLetters = [];
+    wrongCount = 0;
+
+    /*
+       Every new game gets the next simple avatar.
+       After 5 avatar styles, it repeats from the beginning.
+    */
+    avatarRound = (avatarRound + 1) % ROUND_STYLES.length;
+    avatarType = ROUND_STYLES[avatarRound].avatar;
+
+    resetCharacter();
+    character.classList.add(`variant-${avatarType}`);
+
+    const startingPositions = generateInitialReveals(currentWord);
+    startingPositions.forEach(index => revealed[index] = true);
+
+    renderEverything();
+    setSpeech(randomItem(currentDialogue().neutral));
+}
+
+/* ============================================================
+   RENDER WORD
+============================================================ */
+
+function renderWord(){
+
+    wordEl.innerHTML = "";
+
+    [...currentWord].forEach((letter,index)=>{
+
+        const slot =
+            document.createElement("div");
+
+        slot.className =
+            "letter-slot";
+
+        if(revealed[index]){
+
+            slot.textContent = letter;
+
+            slot.classList.add("revealed");
+
+        }else{
+
+            slot.textContent = "•";
+
+            slot.classList.add("blank");
+
+        }
+
+        wordEl.appendChild(slot);
+
+    });
+}
+
+
+/* ============================================================
+   KEYBOARD
+============================================================ */
+
+const alphabet =
+    "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+
+
+function createKeyboard(){
+
+    keyboardEl.innerHTML = "";
+
+    alphabet.forEach(letter=>{
+
+        const button =
+            document.createElement("button");
+
+        button.className = "key";
+
+        button.textContent = letter;
+
+        button.dataset.letter = letter;
+
+        button.addEventListener(
+            "click",
+            ()=>guessLetter(letter)
+        );
+
+        keyboardEl.appendChild(button);
+
+    });
+
+}
+
+
+function updateKeyboard(){
+
+    const buttons =
+        keyboardEl.querySelectorAll(".key");
+
+    buttons.forEach(button=>{
+
+        const letter =
+            button.dataset.letter;
+
+        button.classList.remove(
+            "correct",
+            "wrong"
+        );
+
+        button.disabled = false;
+
+        if(guessed.has(letter)){
+
+            button.disabled = true;
+
+            if(currentWord.includes(letter)){
+                button.classList.add("correct");
+            }else{
+                button.classList.add("wrong");
+            }
+
+        }
+
+    });
+
+}
+
+
+/* ============================================================
+   GUESS LETTER
+============================================================ */
+
+function guessLetter(letter){
+
+    letter =
+        String(letter).toUpperCase();
+
+    if(
+        letter.length !== 1 ||
+        !alphabet.includes(letter) ||
+        guessed.has(letter) ||
+        resultOverlay.classList.contains("show")
+    ){
+        return;
+    }
+
+
+    guessed.add(letter);
+
+
+    /* =====================
+       CORRECT
+    ===================== */
+
+    if(currentWord.includes(letter)){
+
+        for(
+            let i=0;
+            i<currentWord.length;
+            i++
+        ){
+
+            if(currentWord[i] === letter){
+                revealed[i] = true;
+            }
+
+        }
+
+        score++;
+
+        streak++;
+
+        const dialogue = currentDialogue();
+        const correctIndex = Math.min(
+            (revealed.filter(Boolean).length - 1) % dialogue.correct.length,
+            dialogue.correct.length - 1
+        );
+        setSpeech(dialogue.correct[correctIndex]);
+
+        glanceAfterGuess();
+        createParticles();
+
+        renderEverything();
+
+        checkWin();
+
+        return;
+    }
+
+
+    /* =====================
+       WRONG
+    ===================== */
+
+    wrongLetters.push(letter);
+
+    wrongCount++;
+
+    streak = 0;
+
+    const dialogue = currentDialogue();
+    setSpeech(
+        dialogue.wrong[
+            Math.min(wrongCount - 1, dialogue.wrong.length - 1)
+        ]
+    );
+
+    updateCharacter();
+    glanceAfterGuess();
+
+    renderEverything();
+
+
+    if(wrongCount >= MAX_WRONG){
+
+        gameOver();
+
+    }
+
+}
+
+
+/* ============================================================
+   CHARACTER PROGRESSION
+============================================================ */
+
+function updateCharacter(){
+
+    /*
+       EXACT 6-STEP PROGRESSION
+       0 = nothing
+       1 = head appears
+       2 = eyes appear + side glance
+       3 = eyebrows appear
+       4 = mouth appears
+       5 = avatar-specific attitude appears
+       6 = final avatar detail / strongest attitude
+    */
+
+    character.classList.remove(
+        "stage-1","stage-2","stage-3","stage-4","stage-5","stage-6"
+    );
+
+    if(wrongCount >= 1){
+        character.classList.add(`stage-${Math.min(wrongCount,6)}`);
+    }
+
+    character.classList.toggle("avatar-on", wrongCount >= 1);
+    character.classList.toggle("eyes-on", wrongCount >= 2);
+    character.classList.toggle("brows-on", wrongCount >= 3);
+    character.classList.toggle("mouth-on", wrongCount >= 4);
+
+    /* Avatar-specific details wait until stage 5,
+       so the face cannot look complete too early. */
+    character.classList.toggle(
+        "goggles-on",
+        avatarType === "goggles" && wrongCount >= 5
+    );
+
+    character.classList.toggle(
+        "tongue-on",
+        avatarType === "tongue" && wrongCount >= 5
+    );
+
+    character.classList.toggle(
+        "horns-on",
+        avatarType === "singh" && wrongCount >= 6
+    );
+
+    if(wrongCount >= 5){
+        character.classList.add("final-rude");
+    }else{
+        character.classList.remove("final-rude");
+    }
+
+}
+
+/* ============================================================
+   EYE GLANCE
+   Every correct OR wrong guess:
+   center -> look right -> return to center.
+============================================================ */
+
+function glanceAfterGuess(){
+    if(wrongCount < 2) return; // eyes do not exist yet
+
+    character.classList.remove("eye-glance");
+    void character.offsetWidth;
+    character.classList.add("eye-glance");
+
+    window.clearTimeout(glanceAfterGuess.timer);
+    glanceAfterGuess.timer = window.setTimeout(()=>{
+        character.classList.remove("eye-glance");
+    }, 700);
+}
+
+
+/* ============================================================
+   RENDER EVERYTHING
+============================================================ */
+
+function renderEverything(){
+
+    renderWord();
+
+    updateKeyboard();
+
+    renderWrongLetters();
+
+    wrongCountEl.textContent =
+        wrongCount;
+
+    progressNumber.textContent =
+        wrongCount;
+
+    updateProgress();
+
+}
+
+
+/* ============================================================
+   PROGRESS BAR
+============================================================ */
+
+function updateProgress(){
+
+    const segments =
+        progress.querySelectorAll(".segment");
+
+    segments.forEach(
+        (segment,index)=>{
+
+            segment.classList.toggle(
+                "active",
+                index < wrongCount
+            );
+
+        }
+    );
+
+}
+
+
+/* ============================================================
+   WRONG LETTER LIST
+============================================================ */
+
+function renderWrongLetters(){
+
+    wrongLettersEl.innerHTML = "";
+
+    if(wrongLetters.length === 0){
+
+        wrongLettersEl.innerHTML =
+            `<span style="
+                color:#747b9f;
+                font-size:12px">
+                अभी कुछ नहीं... मुझे हँसने मत दो 😏
+             </span>`;
+
+        return;
+    }
+
+
+    wrongLetters.forEach(letter=>{
+
+        const chip =
+            document.createElement("div");
+
+        chip.className =
+            "wrong-chip";
+
+        chip.textContent =
+            letter;
+
+        wrongLettersEl.appendChild(chip);
+
+    });
+
+}
+
+
+/* ============================================================
+   SPEECH
+============================================================ */
+
+function setSpeech(text){
+
+    speech.style.animation = "none";
+
+    void speech.offsetWidth;
+
+    speech.textContent = text;
+
+    speech.style.animation =
+        "bubbleIn .35s ease";
+
+}
+
+
+/* ============================================================
+   CHECK WIN
+============================================================ */
+
+function checkWin(){
+
+    const complete =
+        revealed.every(Boolean);
+
+    if(!complete) return;
+
+    setTimeout(()=>{
+
+        resultEmoji.textContent = "🎉";
+
+        resultTitle.textContent =
+            "क्या?! तुमने कर दिया! 😳";
+
+        resultText.textContent =
+            `Word था ${currentWord}. ठीक है, इस बार तुम जीत गए. 😒`;
+
+        resultButton.textContent =
+            "Next Word 🎲";
+
+        resultOverlay.classList.add("show");
+
+    },500);
+
+}
+
+
+/* ============================================================
+   GAME OVER
+============================================================ */
+
+function gameOver(){
+
+    setTimeout(()=>{
+
+        resultEmoji.textContent =
+            "😈";
+
+        resultTitle.textContent =
+            "HAHAHAHA! मैं जीत गया! 😈";
+
+        resultText.textContent =
+            `Word था ${currentWord}. आज मैं जीत गया. 😈`;
+
+        resultButton.textContent =
+            "Try Again 🎀";
+
+        resultOverlay.classList.add("show");
+
+    },600);
+
+}
+
+
+/* ============================================================
+   RESULT BUTTON
+============================================================ */
+
+resultButton.addEventListener(
+    "click",
+    ()=>{
+
+        resultOverlay.classList.remove(
+            "show"
+        );
+
+        resetCharacter();
+
+        newWord();
+
+    }
+);
+
+
+/* ============================================================
+   RESET CHARACTER
+============================================================ */
+
+function resetCharacter(){
+
+    character.classList.remove(
+        "avatar-on",
+        "eyes-on",
+        "mouth-on",
+        "brows-on",
+        "goggles-on",
+        "tongue-on",
+        "horns-on",
+        "final-rude",
+        "eye-glance",
+        "stage-1",
+        "stage-2",
+        "stage-3",
+        "stage-4",
+        "stage-5",
+        "stage-6",
+        "variant-goggles",
+        "variant-tongue",
+        "variant-singh",
+        "variant-angry",
+        "variant-devil"
+    );
+}
+
+/* ============================================================
+   NEW WORD BUTTON
+============================================================ */
+
+document
+    .getElementById("newWordBtn")
+    .addEventListener(
+        "click",
+        ()=>{
+
+            resetCharacter();
+
+            newWord();
+
+        }
+    );
+
+
+/* ============================================================
+   RESET GAME
+============================================================ */
+
+document
+    .getElementById("resetBtn")
+    .addEventListener(
+        "click",
+        ()=>{
+
+            resetCharacter();
+
+            score = 0;
+
+            streak = 0;
+
+            avatarRound = -1;
+
+            newWord();
+
+        }
+    );
+
+
+/* ============================================================
+   HINT
+============================================================ */
+
+document
+    .getElementById("hintBtn")
+    .addEventListener(
+        "click",
+        ()=>{
+
+            const hidden =
+                currentWord
+                    .split("")
+                    .map((letter,index)=>({
+                        letter,
+                        index
+                    }))
+                    .filter(x=>!revealed[x.index]);
+
+
+            if(hidden.length === 0){
+
+                setSpeech(
+                    "पूरा word तो पहले ही दिख रहा है! 😂"
+                );
+
+                return;
+            }
+
+
+            /*
+              Don't automatically reveal the letter.
+              Instead tell the player something useful.
+            */
+
+            const item =
+                randomItem(hidden);
+
+            const first =
+                item.letter;
+
+            setSpeech(
+                `Hint: ${item.index + 1}वाँ letter = ${first} 👀`
+            );
+
+        }
+    );
+
+
+/* ============================================================
+   PHYSICAL KEYBOARD
+============================================================ */
+
+document.addEventListener(
+    "keydown",
+    event=>{
+
+        const key =
+            event.key.toUpperCase();
+
+        if(
+            /^[A-Z]$/.test(key)
+        ){
+
+            guessLetter(key);
+
+        }
+
+    }
+);
+
+
+/* ============================================================
+   PARTICLES
+============================================================ */
+
+function createParticles(){
+
+    const symbols =
+        ["✦","✧","♡","★"];
+
+    for(let i=0;i<9;i++){
+
+        const particle =
+            document.createElement("div");
+
+        particle.className =
+            "particle";
+
+        particle.textContent =
+            randomItem(symbols);
+
+        particle.style.left =
+            `${45 + Math.random()*10}%`;
+
+        particle.style.top =
+            `${45 + Math.random()*10}%`;
+
+        particle.style.setProperty(
+            "--x",
+            Math.random()
+        );
+
+        particle.style.setProperty(
+            "--y",
+            Math.random()
+        );
+
+        particle.style.color =
+            Math.random() > .5
+                ? "#ff65ae"
+                : "#53ddff";
+
+        document.body.appendChild(
+            particle
+        );
+
+        setTimeout(
+            ()=>particle.remove(),
+            800
+        );
+
+    }
+
+}
+
+
+/* ============================================================
+   TUTORIAL
+============================================================ */
+
+function closeTutorial(){
+
+    tutorial.classList.add("hidden");
+
+}
+
+
+document
+    .getElementById("skipTutorial")
+    .addEventListener(
+        "click",
+        closeTutorial
+    );
+
+
+document
+    .getElementById("startGame")
+    .addEventListener(
+        "click",
+        closeTutorial
+    );
+
+
+document
+    .getElementById("helpBtn")
+    .addEventListener(
+        "click",
+        ()=>{
+
+            tutorial.classList.remove(
+                "hidden"
+            );
+
+        }
+    );
+
+
+/* ============================================================
+   START
+============================================================ */
+
+createKeyboard();
+
+newWord();
+
+</script>
+
+</body>
+</html>
